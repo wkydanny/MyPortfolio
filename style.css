@@ -1,0 +1,78 @@
+/* Base Global Animations & Custom Classes */
+html {
+    scroll-behavior: smooth;
+}
+
+.section-heading {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    position: relative;
+}
+
+.section-heading::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background-color: #38B000;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -12px;
+    border-radius: 2px;
+}
+
+/* Animation Classes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Skill Tags */
+.skill-tag {
+    padding: 6px 12px;
+    background: rgba(15, 76, 129, 0.1);
+    color: #0F4C81;
+    border-radius: 999px;
+    font-size: 0.875rem;
+}
+.dark .skill-tag {
+    background: rgba(56, 176, 0, 0.15);
+    color: #38B000;
+}
+
+/* Timeline Dot Offset Fix */
+.timeline-dot {
+    transform: translateX(-50%);
+}
+
+/* Navbar Scroll Shrink */
+#navbar.scrolled {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Skill Bar Animation Base */
+.skill-bar {
+    width: 0;
+    transition: width 1.2s ease-out;
+}
+
+/* Card Hover Lift */
+.skill-card, .cert-card, .exp-card {
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card:hover, .cert-card:hover, .exp-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Back to Top Button Visibility */
+#backToTop.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

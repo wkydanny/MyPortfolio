@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danny (Kwok Yiu) Wong | IT Professional Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Formal professional font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F4C81',
+                        secondary: '#2A6F97',
+                        accent: '#38B000',
+                        neutral: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-light text-neutral dark:bg-neutral dark:text-light transition-colors duration-500">
+    <!-- Navigation Header -->
+    <header id="navbar" class="fixed w-full top-0 z-50 bg-white/90 dark:bg-neutral/90 backdrop-blur-md shadow-md transition-all">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-primary dark:text-accent">Danny Wong</a>
+            <nav class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link hover:text-accent transition-colors">About</a>
+                <a href="#skills" class="nav-link hover:text-accent transition-colors">Skills</a>
+                <a href="#certs" class="nav-link hover:text-accent transition-colors">Certifications</a>
+                <a href="#education" class="nav-link hover:text-accent transition-colors">Education</a>
+                <a href="#experience" class="nav-link hover:text-accent transition-colors">Experience</a>
+                <a href="#contact" class="nav-link hover:text-accent transition-colors">Contact</a>
+            </nav>
+            <div class="flex gap-4 items-center">
+                <!-- Dark Mode Toggle -->
+                <button id="themeToggle" class="text-xl p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-neutral px-6 pb-4 flex flex-col gap-4">
+            <a href="#about" class="nav-link py-2 border-b dark:border-gray-700">About</a>
+            <a href="#skills" class="nav-link py-2 border-b dark:border-gray-700">Skills</a>
+            <a href="#certs" class="nav-link py-2 border-b dark:border-gray-700">Certifications</a>
+            <a href="#education" class="nav-link py-2 border-b dark:border-gray-700">Education</a>
+            <a href="#experience" class="nav-link py-2 border-b dark:border-gray-700">Experience</a>
+            <a href="#contact" class="nav-link py-2">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center pt-24 bg-gradient-to-br from-blue-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 animate-fade-in">
+                <p class="text-primary font-semibold text-lg mb-2">IT Professional | Software Dev | Cloud & Network Specialist</p>
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-4">Danny (Kwok Yiu) Wong</h1>
+                <p class="text-lg text-slate-600 dark:text-slate-300 mb-6 max-w-xl">
+                    Highly technical and versatile IT professional with expertise in software development, network architecture, and cloud infrastructure. Seeking Level 1 Support Specialist roles within MSP environments with robust cross-platform troubleshooting and multi-lingual client support capabilities.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <a href="#contact" class="bg-primary text-white px-6 py-3 rounded-lg shadow-lg hover:bg-secondary transition-all transform hover:-translate-y-1">
+                        <i class="fa-solid fa-envelope mr-2"></i>Contact Me
+                    </a>
+                    <a href="#experience" class="border-2 border-primary text-primary dark:text-accent px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1">
+                        <i class="fa-solid fa-briefcase mr-2"></i>View Work History
+                    </a>
+                </div>
+                <!-- Languages Badges -->
+                <div class="flex flex-wrap gap-3">
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm">English</span>
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm">French</span>
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm">Cantonese</span>
+                    <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm">Mandarin</span>
+                </div>
+            </div>
+            <!-- Profile Image -->
+            <div class="order-1 md:order-2 flex justify-center">
+                <div class="relative w-[320px] h-[320px] rounded-full overflow-hidden border-4 border-accent shadow-2xl">
+                    <img src="assets/avatar.jpg" alt="Danny Wong Profile Photo" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-neutral">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4">Professional Objective</h3>
+                    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        I am a multi-disciplinary IT specialist with decades of cross-domain experience spanning electrical engineering, full-stack development, cloud infrastructure, network architecture, MSP support, and industrial electrical systems. My technical toolkit covers Windows/Linux/Unix administration, AWS cloud, multiple programming languages, 3D CAD modeling, and automation scripting. I combine strong technical troubleshooting with client communication skills and multilingual proficiency to deliver exceptional end-user support in fast-paced managed service provider environments.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg shadow">
+                            <i class="fa-solid fa-location-dot text-accent text-xl mb-2"></i>
+                            <h4 class="font-semibold">Location</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">5558 Boul. Grande-Allee, St-Hubert, QC J3Y 1A8</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg shadow">
+                            <i class="fa-solid fa-phone text-accent text-xl mb-2"></i>
+                            <h4 class="font-semibold">Phone</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">(514) 638-3668</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg shadow">
+                            <i class="fa-solid fa-envelope text-accent text-xl mb-2"></i>
+                            <h4 class="font-semibold">Email</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">wkydanny@gmail.com</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-lg shadow">
+                            <i class="fa-solid fa-comments text-accent text-xl mb-2"></i>
+                            <h4 class="font-semibold">Languages</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">4 Spoken Languages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800 p-8 rounded-xl shadow-xl">
+                    <h3 class="text-2xl font-semibold mb-6">Core Strengths</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>Cross-platform OS troubleshooting (Windows, DOS, Unix/Linux)</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>AWS Cloud Infrastructure & PowerShell Automation</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>Full-stack software development & database SQL management</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>CCNA Network Architecture & Security Monitoring</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>3D Modeling (AutoCAD, Revit) & Media Processing FFmpeg</span>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <i class="fa-solid fa-check-circle text-accent mt-1"></i>
+                            <span>Client communication & high-pressure stakeholder management</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">Technical Skills & Competencies</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Operating Systems -->
+                <div class="skill-card bg-white dark:bg-neutral p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-desktop text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Operating Systems</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Windows (2k/XP/Vista)</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-primary rounded-full" data-width="95"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>DOS</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-primary rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Unix / Linux</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-primary rounded-full" data-width="92"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Networking & Cloud -->
+                <div class="skill-card bg-white dark:bg-neutral p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-network-wired text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Network & Cloud</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Network Architecture / CCNA</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-secondary rounded-full" data-width="88"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>AWS Cloud Foundations</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-secondary rounded-full" data-width="90"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>PowerShell Automation</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="skill-bar h-full bg-secondary rounded-full" data-width="85"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Programming & Web -->
+                <div class="skill-card bg-white dark:bg-neutral p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                    <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-code text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Programming & Web</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">ASP.NET</span>
+                    </div>
+                </div>
+                <!-- 3D & Media Tools -->
+                <div class="skill-card bg-white dark:bg-neutral p-6 rounded-xl shadow-lg hover:shadow-xl transition md:col-span-2 lg:col-span-3">
+                    <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-cube text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">3D Modeling & Media Processing Tools</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="skill-tag">AutoCAD</span>
+                        <span class="skill-tag">Revit</span>
+                        <span class="skill-tag">FFmpeg</span>
+                        <span class="skill-tag">Unity Game Dev</span>
+                        <span class="skill-tag">WPF / XAML</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Badges -->
+    <section id="certs" class="py-20 bg-white dark:bg-neutral">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">Certifications & Badges</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- AWS -->
+                <div class="cert-card p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:border-accent transition">
+                    <img src="assets/certs/aws.png" alt="AWS Cloud Foundations Badge" class="w-20 h-20 object-contain mb-4">
+                    <h3 class="font-semibold text-lg">AWS Cloud Foundations</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">ID: #8z2Q6Ylj</p>
+                </div>
+                <!-- CU Boulder Set -->
+                <div class="cert-card p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:border-accent transition">
+                    <img src="assets/certs/cu-boulder.png" alt="CU Boulder Certifications" class="w-20 h-20 object-contain mb-4">
+                    <h3 class="font-semibold text-lg">University of Colorado Boulder</h3>
+                    <ul class="text-sm text-slate-500 dark:text-slate-400 mt-2 space-y-1">
+                        <li>Ethical Issues in Computing</li>
+                        <li>Foundations of Autonomous Systems</li>
+                        <li>Machine Learning with Python</li>
+                        <li>Network Systems Principles</li>
+                        <li>Data Structures & Algorithms</li>
+                    </ul>
+                </div>
+                <!-- Google PM -->
+                <div class="cert-card p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:border-accent transition">
+                    <img src="assets/certs/google-pm.png" alt="Google Project Management" class="w-20 h-20 object-contain mb-4">
+                    <h3 class="font-semibold text-lg">Google Project Management</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">ID: 8OZ42QC67QOR</p>
+                </div>
+                <!-- Epic Games -->
+                <div class="cert-card p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:border-accent transition">
+                    <img src="assets/certs/epic.png" alt="Epic Game Design" class="w-20 h-20 object-contain mb-4">
+                    <h3 class="font-semibold text-lg">Epic Games Intro to Game Design</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">ID: BV80XBD1SZPR</p>
+                </div>
+                <!-- Unity Certified Dev -->
+                <div class="cert-card p-6 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 hover:border-accent transition">
+                    <img src="assets/certs/unity.png" alt="Unity Certified Developer" class="w-20 h-20 object-contain mb-4">
+                    <h3 class="font-semibold text-lg">Unity Certified Developer</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">ID: #201704UCD1937</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section id="education" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">Education History</h2>
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline Vertical Line -->
+                <div class="absolute left-0 md:left-1/2 top-0 h-full w-[2px] bg-primary/30 transform md:-translate-x-1/2"></div>
+                <!-- Timeline Entries -->
+                <!-- PhD -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="md:text-right md:pr-10 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">2025 – 2028 (In Progress)</span>
+                        <h3 class="text-xl font-semibold mt-1">PhD of Business Administration</h3>
+                        <p class="text-slate-500 dark:text-slate-400">Wesleyan University, Philippines</p>
+                    </div>
+                    <div class="relative md:pl-10 md:self-center">
+                        <div class="timeline-dot absolute left-[-17px] md:left-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                </div>
+                <!-- Master of Education -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="relative md:pr-10 md:self-center order-2 md:order-1">
+                        <div class="timeline-dot absolute left-[-17px] md:right-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                    <div class="md:pl-10 order-1 md:order-2 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">2026 – 2027 (In Progress)</span>
+                        <h3 class="text-xl font-semibold mt-1">Master of Education</h3>
+                        <p class="text-slate-500 dark:text-slate-400">University of the People, California</p>
+                    </div>
+                </div>
+                <!-- M.Sc. IT -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="md:text-right md:pr-10 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">2023 – 2025</span>
+                        <h3 class="text-xl font-semibold mt-1">M.Sc. Information Technology</h3>
+                        <p class="text-slate-500 dark:text-slate-400">University of the People, California</p>
+                        <p class="text-sm mt-2 italic">Capstone: ML Fraud Detection & Secure Payment Gateway Monitoring</p>
+                    </div>
+                    <div class="relative md:pl-10 md:self-center">
+                        <div class="timeline-dot absolute left-[-17px] md:left-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                </div>
+                <!-- B.Eng Telecommunication -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="relative md:pr-10 md:self-center order-2 md:order-1">
+                        <div class="timeline-dot absolute left-[-17px] md:right-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                    <div class="md:pl-10 order-1 md:order-2 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">1999 – 2004</span>
+                        <h3 class="text-xl font-semibold mt-1">B.Eng. Electrical Engineering (Telecommunication)</h3>
+                        <p class="text-slate-500 dark:text-slate-400">Concordia University, Montreal</p>
+                    </div>
+                </div>
+                <!-- DEC Electrical Tech -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="md:text-right md:pr-10 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">1995 – 1998</span>
+                        <h3 class="text-xl font-semibold mt-1">DEC Electrical Engineering Technology</h3>
+                        <p class="text-slate-500 dark:text-slate-400">Champlain College, St-Lambert</p>
+                    </div>
+                    <div class="relative md:pl-10 md:self-center">
+                        <div class="timeline-dot absolute left-[-17px] md:left-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                </div>
+                <!-- DCS Computer Science -->
+                <div class="timeline-item md:grid md:grid-cols-2 mb-12">
+                    <div class="relative md:pr-10 md:self-center order-2 md:order-1">
+                        <div class="timeline-dot absolute left-[-17px] md:right-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                    <div class="md:pl-10 order-1 md:order-2 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">2025 – 2026</span>
+                        <h3 class="text-xl font-semibold mt-1">DCS Computer Science (Network Management & Architecture)</h3>
+                        <p class="text-slate-500 dark:text-slate-400">Champlain College, St-Lambert</p>
+                    </div>
+                </div>
+                <!-- ACS Software Dev -->
+                <div class="timeline-item md:grid md:grid-cols-2">
+                    <div class="md:text-right md:pr-10 mb-4 md:mb-0">
+                        <span class="text-accent font-semibold">2026 – 2028 (In Progress)</span>
+                        <h3 class="text-xl font-semibold mt-1">ACS Software Application Development</h3>
+                        <p class="text-slate-500 dark:text-slate-400">Vanier College, St-Laurent</p>
+                    </div>
+                    <div class="relative md:pl-10 md:self-center">
+                        <div class="timeline-dot absolute left-[-17px] md:left-[-17px] w-4 h-4 rounded-full bg-accent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section id="experience" class="py-20 bg-white dark:bg-neutral">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">Professional Experience</h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Current Role -->
+                <div class="exp-card p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <span class="text-accent font-semibold">2026 – Present</span>
+                    <h3 class="text-xl font-semibold mt-1">School Daycare Educator</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-4">St-Lawrence / William Latter Schools</p>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                        <li>• Demonstrated strong group management and emotional composure in high-pressure environments</li>
+                        <li>• Developed inclusive communication strategies to build trust with diverse stakeholders</li>
+                    </ul>
+                </div>
+                <!-- Electrician -->
+                <div class="exp-card p-6 rounded-xl shadow-lg border-l-4 border-secondary">
+                    <span class="text-secondary font-semibold">2025 – 2026</span>
+                    <h3 class="text-xl font-semibold mt-1">Electrician</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-4">KGC Energies</p>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                        <li>• Perform electrical installation for industrial and commercial construction sites</li>
+                    </ul>
+                </div>
+                <!-- Restaurant Manager -->
+                <div class="exp-card p-6 rounded-xl shadow-lg border-l-4 border-primary">
+                    <span class="text-primary font-semibold">2009 – 2026</span>
+                    <h3 class="text-xl font-semibold mt-1">Manager</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-4">Restaurant Ici</p>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                        <li>• Directed daily operations and team coordination in a fast-paced family business</li>
+                    </ul>
+                </div>
+                <!-- Web Dev & SysAdmin -->
+                <div class="exp-card p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <span class="text-accent font-semibold">2016 – 2018</span>
+                    <h3 class="text-xl font-semibold mt-1">Web Developer & System Administrator</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-4">Voyage Sinorama</p>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                        <li>• Managed and maintained full-stack company website with PHP, MySQL, JavaScript</li>
+                        <li>• Administered AWS infrastructure and assisted mobile application development</li>
+                    </ul>
+                </div>
+                <!-- Subcontractor Software Dev -->
+                <div class="exp-card p-6 rounded-xl shadow-lg border-l-4 border-secondary lg:col-span-2">
+                    <span class="text-secondary font-semibold">2016</span>
+                    <h3 class="text-xl font-semibold mt-1">Software Developer (Sub-contractor)</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mb-4">Sensequake Inc.</p>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                        <li>• Developed engineering desktop applications using C#, WPF, XAML</li>
+                        <li>• Built 3D modeling & animation pipelines to visualize complex industrial sensor data</li>
+                    </ul>
+                    <div class="mt-4 flex gap-2">
+                        <img src="assets/projects/sensor-3d.jpg" alt="3D Sensor Visualization Project" class="h-24 rounded shadow">
+                        <img src="assets/projects/wpf-app.jpg" alt="C# WPF Engineering App" class="h-24 rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50 dark:bg-slate-900">
+        <div class="container mx-auto px-6">
+            <h2 class="section-heading text-center mb-16">Get In Touch</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4 items-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Address</h4>
+                                <p class="text-slate-500 dark:text-slate-400">5558 Boul. Grande-Allee, St-Hubert, QC J3Y 1A8</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-phone text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Phone</h4>
+                                <p class="text-slate-500 dark:text-slate-400">(514) 638-3668</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-envelope text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Email</h4>
+                                <p class="text-slate-500 dark:text-slate-400">wkydanny@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form -->
+                <form id="contactForm" class="bg-white dark:bg-neutral p-8 rounded-xl shadow-xl">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block mb-2 font-medium">Full Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label class="block mb-2 font-medium">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block mb-2 font-medium">Subject</label>
+                        <input type="text" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block mb-2 font-medium">Message</label>
+                        <textarea rows="5" required class="w-full px-4 py-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-secondary transition-all font-medium">
+                        Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+                    </button>
+                    <p id="formSuccess" class="hidden mt-4 text-green-500 text-center">Message sent successfully!</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-xl font-bold mb-4">Danny (Kwok Yiu) Wong</h3>
+            <p class="text-slate-400 mb-6">IT Professional | Software Dev | Cloud & Network Specialist | Multilingual Support Expert</p>
+            <p class="text-sm text-slate-500">© 2026 Danny Wong Portfolio. All rights reserved. Built with HTML, CSS, JavaScript & Tailwind CSS.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-accent text-white rounded-full shadow-lg hidden hover:bg-secondary transition-all">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- JS Script -->
+    <script src="script.js"></script>
+</body>
+</html>
